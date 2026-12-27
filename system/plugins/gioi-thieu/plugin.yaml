@@ -1,0 +1,19 @@
+name: Intro - Giới thiệu ADT-OS
+name_en: "Intro - About ADT-OS"
+slug: gioi-thieu
+version: 1.0.1
+description: Trang giới thiệu ADT-OS làm được những gì, có ví dụ theo từng công việc và liên kết sang trang Help. Mục Intro nằm ngay trên Help trong menu.
+description_en: "What ADT-OS can do (in Vietnamese), with examples by job and links to the Help page. Sits right above Help in the menu."
+author: ADT
+enabled: true
+min_mode: readonly
+tools: []
+hooks: []
+page: ""
+menu:
+  label: intro
+  icon: info
+  group: he_thong
+strings:
+  vi: {intro: "Intro"}
+  en: {intro: "Intro"}

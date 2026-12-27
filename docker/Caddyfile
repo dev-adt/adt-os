@@ -1,0 +1,3 @@
+{$ADT_DOMAIN} {
+	reverse_proxy javis:7777
+}

@@ -1,0 +1,19 @@
+name: Help - Hướng dẫn sử dụng
+name_en: "Help - User guide"
+slug: help
+version: 1.0.2
+description: Trang hướng dẫn sử dụng ADT-OS bằng tiếng Việt, có mục lục, bookmark, liên kết chéo và ảnh giao diện đánh dấu từng bước.
+description_en: "The ADT-OS user guide (in Vietnamese): contents, bookmarks, cross links and annotated screenshots."
+author: ADT
+enabled: true
+min_mode: readonly
+tools: []
+hooks: []
+page: ""
+menu:
+  label: help
+  icon: circle-help
+  group: he_thong
+strings:
+  vi: {help: "Help"}
+  en: {help: "Help"}

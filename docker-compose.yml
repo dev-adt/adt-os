@@ -1,0 +1,51 @@
+# ADT-OS bằng Docker, build từ chính mã nguồn trong thư mục này (không tải image có sẵn ở đâu cả).
+#   VPS Linux:            bash install-vps.sh                (xem install-vps.md)
+#   Windows + Docker:     docker compose up -d --build       (xem install-win.md, cách 2)
+# Các giá trị ${...} đặt trong tệp .env cạnh tệp này. Dữ liệu nằm trong các volume ở cuối tệp nên còn nguyên khi
+# build lại. ĐỪNG chạy "docker compose down -v": -v xoá sạch dữ liệu.
+name: ${ADT_NAME:-adt-os}
+
+services:
+  javis:      # tên nội bộ, Caddyfile trỏ tới nó
+    build: .
+    image: ${ADT_NAME:-adt-os}:latest
+    pull_policy: build
+    container_name: ${ADT_NAME:-adt-os}
+    restart: unless-stopped
+    environment:
+      # Có mật khẩu thì tài khoản được tạo ngay lúc chạy. Bỏ trống: người mở trang ĐẦU TIÊN tạo tài khoản chủ.
+      JAVIS_ADMIN_USER: ${JAVIS_ADMIN_USER:-}
+      JAVIS_ADMIN_PASSWORD: ${JAVIS_ADMIN_PASSWORD:-}
+      JAVIS_RESET_2FA: ${JAVIS_RESET_2FA:-}      # đặt 1 rồi chạy lại để gỡ xác thực 2 lớp khi bị khoá
+      DOMAIN_NAME: ${ADT_DOMAIN:-}
+    ports:
+      # Mặc định chỉ mở trong chính máy này. Muốn mở ra ngoài thì nên đi qua tên miền có HTTPS.
+      - "${ADT_BIND:-127.0.0.1}:${ADT_PORT:-7777}:7777"
+    volumes:
+      - data:/data                          # cài đặt, tài khoản, hội thoại
+      - brains:/brains                      # bộ não (ghi chú, tri thức)
+      - claude-auth:/home/javis/.claude     # đăng nhập Claude
+      - codex-auth:/home/javis/.codex       # đăng nhập ChatGPT
+
+  # HTTPS tự động cho ADT_DOMAIN. Chỉ chạy khi .env có COMPOSE_PROFILES=https (install-vps.sh tự đặt).
+  caddy:
+    image: caddy:2-alpine
+    container_name: ${ADT_NAME:-adt-os}-caddy
+    profiles: ["https"]
+    restart: unless-stopped
+    depends_on: [javis]
+    environment:
+      ADT_DOMAIN: ${ADT_DOMAIN:-}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  data:
+  brains:
+  claude-auth:
+  codex-auth:
+  caddy-data:
+  caddy-config:
